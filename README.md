@@ -1,12 +1,12 @@
 # CDMX Flood Monitoring & ML-Based Risk Prediction
 
-**ESP32 · Hydrostatic level sensing · SD logging · Python/Flask · Random Forest regression**
+**ESP32 · Hydrostatic Level Sensing · SD Logging · Python/Flask · Random Forest Regression**
 
 English | [Español](README.es.md)
 
 An academic IoT prototype for water-level monitoring and flood-risk estimation using machine learning. It integrates a hydrostatic level transmitter, ESP32 acquisition and a Random Forest regression model, combining location risk with sensor measurements to display alerts on a web dashboard.
 
-Developed by a three-person Mechatronics Engineering team at UPIITA–IPN, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
+Developed at UPIITA–IPN by **Alejandro Emiliano Reyes Hernández (Emiliano)**, **Armando Rodríguez Blanco** and **Sergio Zaldívar Díaz** as a Mechatronics Engineering degree project, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
 
 ![Electronics and power integration inside the prototype enclosure](docs/assets/electronics-integration.jpg)
 
@@ -18,16 +18,24 @@ Developed by a three-person Mechatronics Engineering team at UPIITA–IPN, from 
 - **Integration:** HTTP telemetry connects the embedded device to a Flask API and a web dashboard with a map and alert state.
 - **Physical prototype:** integration of electronics, battery/solar power, an enclosure, a support structure, and a one-axis solar tracker. The final report documents historical water tests over 0–55 cm.
 
+### Team contributions
+
+| Contributor | Main responsibilities |
+| --- | --- |
+| Emiliano | Main support-structure design and CAD; electronics and power integration; sensor-acquisition firmware; prototype assembly and staged hardware checks. |
+| Armando | Energy-system design, including solar generation, tracking and battery storage; dataset processing, predictive model, alert logic and web dashboard; verification of the alert implementation and introduction of the VS Code/GitHub workflow. |
+| Sergio | Measurement-system and sensor-mount design; data communication/storage architecture; solar-tracker mechanism design, 3D printing and firmware; Wi-Fi telemetry implementation and connectivity checks. |
+
+The table identifies each contributor's main responsibilities across design and implementation. Component selection, SD logging, integration tests and final refinements involved shared work and collaboration in pairs.
+
 ### Emiliano's contribution
 
 | Area | Contribution |
 | --- | --- |
-| Mechanical design | Main proposed support design, calculations and CAD work; assembly and adaptation of the reduced physical prototype. |
-| Electronics and integration | Electronic design and implementation: component selection, schematics/PCB routing, power integration, soldering, wiring and staged checks; refinements made through joint testing and review. |
-| Acquisition firmware | Development and implementation of the sensor-acquisition firmware; subsequent refinements made through joint testing and review. |
-| Collaboration | Integration work, repository publication/documentation and participation in visualization changes. |
-
-The backend/ML implementation and the main solar-tracker code and 3D support were primarily developed by teammates.
+| Mechanical design | Main support-structure proposal, calculations and CAD; adaptation and assembly of the reduced physical prototype. |
+| Electronics and integration | Schematics/PCB routing, power integration, soldering, wiring and staged checks; collaborative component selection and refinements. |
+| Acquisition firmware | Development and implementation of the sensor-acquisition firmware, with subsequent refinements through joint testing and review. |
+| Collaboration | System integration, SD logging, repository publication/documentation and participation in visualization changes. |
 
 <details>
 <summary>Prototype overview, water-test setup and PCB component placement</summary>
@@ -127,3 +135,10 @@ The model predicts a risk score calculated from the atlas indicators; it has no 
 - [Dataset processing](src/procesar_dataset.py) and [Random Forest training](src/Modelo.py)
 - [Historical diagnostic scripts](tests/) — see the verification notes before interpreting their output.
 - **Public data source:** [Atlas de riesgo – Inundaciones](https://datos.cdmx.gob.mx/es/dataset/atlas-de-riesgo-inundaciones), published by the Secretaría de Gestión Integral de Riesgos y Protección Civil (SGIRPC) through CDMX Open Data. The public source data is processed for this implementation's risk-score calculation and model training.
+
+## Press and media coverage
+
+The project was featured in an IPN institutional announcement and university-focused media coverage.
+
+- **Instituto Politécnico Nacional:** [Official release in English](https://www.ipn.mx/english/press-releases/view-press-release.html?y=2026&n=10&t=18) · [Comunicado oficial en español](https://www.ipn.mx/imageninstitucional/comunicados/ver-comunicado.html?y=2026&n=9).
+- **Generación Universitaria · EL UNIVERSAL:** [Coverage of the flood-monitoring prototype](https://www.generacionuniversitaria.com.mx/campus/alumnos-del-ipn-desarrollan-sistema-de-deteccion-de-inundaciones/).

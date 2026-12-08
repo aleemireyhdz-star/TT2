@@ -6,7 +6,7 @@
 
 Prototipo académico IoT para monitoreo del nivel de agua y estimación del riesgo de inundación mediante aprendizaje automático. Integra un transmisor hidrostático de nivel, adquisición con ESP32 y un modelo de regresión Random Forest; combina el riesgo de la ubicación con las mediciones del sensor para mostrar alertas en una interfaz web.
 
-Desarrollado por un equipo de tres integrantes de Ingeniería Mecatrónica en UPIITA–IPN, desde 2024 hasta la defensa final en enero de 2026. Título académico original: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
+Desarrollado en UPIITA–IPN por **Alejandro Emiliano Reyes Hernández (Emiliano)**, **Armando Rodríguez Blanco** y **Sergio Zaldívar Díaz** como proyecto de titulación de Ingeniería Mecatrónica, desde 2024 hasta la defensa final en enero de 2026. Título académico original: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
 
 ![Integración electrónica y de alimentación dentro del gabinete del prototipo](docs/assets/electronics-integration.jpg)
 
@@ -18,16 +18,24 @@ Desarrollado por un equipo de tres integrantes de Ingeniería Mecatrónica en UP
 - **Integración:** la transmisión HTTP conecta el dispositivo con una API Flask y una interfaz web con mapa y estado de alerta.
 - **Prototipo físico:** integración de electrónica, alimentación con batería/solar, gabinete, estructura y seguidor solar de un eje. La memoria final documenta pruebas históricas con agua de 0–55 cm.
 
+### Contribuciones del equipo
+
+| Integrante | Responsabilidades principales |
+| --- | --- |
+| Emiliano | Diseño y CAD de la estructura principal; integración electrónica y de alimentación; firmware de adquisición del sensor; montaje y comprobaciones de hardware por etapas. |
+| Armando | Diseño del sistema energético, incluida la generación solar, el seguimiento y el almacenamiento en batería; procesamiento del dataset, modelo predictivo, lógica de alertas e interfaz web; verificación de las alertas e introducción del flujo de trabajo con VS Code/GitHub. |
+| Sergio | Diseño del sistema de medición y del montaje del sensor; arquitectura de comunicación y almacenamiento de datos; diseño del mecanismo, impresión 3D y firmware del seguidor solar; implementación de telemetría Wi-Fi y comprobaciones de conectividad. |
+
+La tabla identifica las responsabilidades principales entre diseño e implementación. La selección de componentes, el registro SD, las pruebas de integración y los ajustes finales incluyeron trabajo compartido y colaboraciones en parejas.
+
 ### Aportación de Emiliano
 
 | Área | Aportación |
 | --- | --- |
-| Diseño mecánico | Propuesta principal de estructura, cálculos y CAD; montaje y adaptación del prototipo físico reducido. |
-| Electrónica e integración | Diseño e implementación electrónica: selección de componentes, esquemáticos/ruteo de PCB, alimentación, soldadura, cableado y comprobaciones por etapas; ajustes mediante pruebas y revisiones conjuntas. |
-| Firmware de adquisición | Desarrollo e implementación del firmware de adquisición del sensor; ajustes posteriores mediante pruebas y revisiones conjuntas. |
-| Colaboración | Integración, publicación/documentación del repositorio y participación en cambios de visualización. |
-
-El backend/modelo y el código principal y soporte 3D del seguidor fueron desarrollados principalmente por compañeros.
+| Diseño mecánico | Propuesta de estructura principal, cálculos y CAD; adaptación y montaje del prototipo físico reducido. |
+| Electrónica e integración | Esquemáticos/ruteo de PCB, integración de alimentación, soldadura, cableado y comprobaciones por etapas; selección de componentes y ajustes colaborativos. |
+| Firmware de adquisición | Desarrollo e implementación del firmware de adquisición del sensor, con ajustes posteriores mediante pruebas y revisiones conjuntas. |
+| Colaboración | Integración del sistema, registro SD, publicación/documentación del repositorio y participación en cambios de visualización. |
 
 <details>
 <summary>Vista del prototipo, prueba con agua y distribución de componentes de PCB</summary>
@@ -127,3 +135,10 @@ El modelo predice un puntaje de riesgo calculado a partir de los indicadores del
 - [Procesamiento de datos](src/procesar_dataset.py) y [entrenamiento de Random Forest](src/Modelo.py)
 - [Scripts históricos de diagnóstico](tests/) — revisar las notas de verificación antes de interpretar sus salidas.
 - **Fuente pública de datos:** [Atlas de riesgo – Inundaciones](https://datos.cdmx.gob.mx/es/dataset/atlas-de-riesgo-inundaciones), publicado por la Secretaría de Gestión Integral de Riesgos y Protección Civil (SGIRPC) en Datos Abiertos CDMX. Los datos públicos se procesan para calcular el puntaje de riesgo y entrenar el modelo de esta implementación.
+
+## Difusión institucional y cobertura en medios
+
+El proyecto fue presentado en un comunicado institucional del IPN y en medios de divulgación universitaria.
+
+- **Instituto Politécnico Nacional:** [Comunicado oficial en español](https://www.ipn.mx/imageninstitucional/comunicados/ver-comunicado.html?y=2026&n=9) · [Official release in English](https://www.ipn.mx/english/press-releases/view-press-release.html?y=2026&n=10&t=18).
+- **Generación Universitaria · EL UNIVERSAL:** [Nota sobre el prototipo de monitoreo de inundaciones](https://www.generacionuniversitaria.com.mx/campus/alumnos-del-ipn-desarrollan-sistema-de-deteccion-de-inundaciones/).
