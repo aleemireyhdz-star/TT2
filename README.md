@@ -6,7 +6,7 @@ English | [Español](README.es.md)
 
 An academic IoT prototype for water-level monitoring and flood-risk estimation using machine learning. It integrates a hydrostatic level transmitter, ESP32 acquisition and a Random Forest regression model, combining location risk with sensor measurements to display alerts on a web dashboard.
 
-Developed at UPIITA–IPN by **Alejandro Emiliano Reyes Hernández (Emiliano)**, **Armando Rodríguez Blanco** and **Sergio Zaldívar Díaz** as a Mechatronics Engineering degree project, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
+Developed at UPIITA–IPN by **Alejandro Emiliano Reyes Hernández**, **Armando Rodríguez Blanco** and **Sergio Zaldívar Díaz** as a Mechatronics Engineering degree project, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
 
 ![Electronics and power integration inside the prototype enclosure](docs/assets/electronics-integration.jpg)
 
@@ -70,7 +70,9 @@ flowchart TD
     F -->|"GET /api/status"| W["Web dashboard"]
 ```
 
-The predictive component uses a Random Forest regressor trained on processed data from the [CDMX Flood Risk Atlas](https://datos.cdmx.gob.mx/es/dataset/atlas-de-riesgo-inundaciones). Its inputs are latitude/longitude; its target is a risk score calculated from rainfall-intensity and floodable-area categories. During operation, the software first looks for a nearby dataset record; when no match exists, the trained model predicts the score. Alert rules combine the resulting risk category with sensor levels 0–3.
+The predictive component uses processed data from the [CDMX Flood Risk Atlas](https://datos.cdmx.gob.mx/es/dataset/atlas-de-riesgo-inundaciones) to train a Random Forest model that estimates a location's risk score from its latitude and longitude. Its training target is calculated from the dataset's rainfall-intensity and floodable-area categories.
+
+At runtime, the system retrieves the score from a nearby dataset record when one is available and otherwise uses the trained model, then combines the resulting risk category with sensor levels 0–3 to determine the alert.
 
 The firmware waits **10 seconds after each cycle**, in addition to acquisition/network time. The dashboard polls every **2 seconds**. The published firmware transmits voltage and percentage, rather than a continuous water height in centimeters.
 
@@ -138,7 +140,8 @@ The model predicts a risk score calculated from the atlas indicators; it has no 
 
 ## Press and media coverage
 
-The project was featured in an IPN institutional announcement and university-focused media coverage.
+The project was featured in institutional announcements, news reporting and university-focused media coverage.
 
 - **Instituto Politécnico Nacional:** [Official release in English](https://www.ipn.mx/english/press-releases/view-press-release.html?y=2026&n=10&t=18) · [Comunicado oficial en español](https://www.ipn.mx/imageninstitucional/comunicados/ver-comunicado.html?y=2026&n=9).
+- **Canal Once / Once Noticias (Spanish):** [Official report and interviews](https://oncenoticias.digital/once-lab/ingenieria-politecnica-para-alertar-inundaciones-en-minutos/543440/) · [TV segment shared on Facebook](https://www.facebook.com/watch/?v=1560518291828714). Coverage of the prototype and its developers.
 - **Generación Universitaria · EL UNIVERSAL:** [Coverage of the flood-monitoring prototype](https://www.generacionuniversitaria.com.mx/campus/alumnos-del-ipn-desarrollan-sistema-de-deteccion-de-inundaciones/).

@@ -6,7 +6,7 @@
 
 Prototipo académico IoT para monitoreo del nivel de agua y estimación del riesgo de inundación mediante aprendizaje automático. Integra un transmisor hidrostático de nivel, adquisición con ESP32 y un modelo de regresión Random Forest; combina el riesgo de la ubicación con las mediciones del sensor para mostrar alertas en una interfaz web.
 
-Desarrollado en UPIITA–IPN por **Alejandro Emiliano Reyes Hernández (Emiliano)**, **Armando Rodríguez Blanco** y **Sergio Zaldívar Díaz** como proyecto de titulación de Ingeniería Mecatrónica, desde 2024 hasta la defensa final en enero de 2026. Título académico original: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
+Desarrollado en UPIITA–IPN por **Alejandro Emiliano Reyes Hernández**, **Armando Rodríguez Blanco** y **Sergio Zaldívar Díaz** como proyecto de titulación de Ingeniería Mecatrónica, desde 2024 hasta la defensa final en enero de 2026. Título académico original: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
 
 ![Integración electrónica y de alimentación dentro del gabinete del prototipo](docs/assets/electronics-integration.jpg)
 
@@ -70,7 +70,9 @@ flowchart TD
     F -->|"GET /api/status"| W["Interfaz web"]
 ```
 
-El componente predictivo utiliza un regresor Random Forest entrenado con datos procesados del [Atlas de Riesgo de Inundaciones de CDMX](https://datos.cdmx.gob.mx/es/dataset/atlas-de-riesgo-inundaciones). Sus entradas son latitud/longitud; su objetivo es un puntaje de riesgo calculado a partir de categorías de intensidad de precipitación y área inundable. Durante la operación, el software primero busca un registro cercano en el dataset; cuando no encuentra coincidencia, el modelo entrenado predice el puntaje. Las reglas de alerta combinan la categoría de riesgo resultante con los niveles 0–3 del sensor.
+El componente predictivo utiliza datos procesados del [Atlas de Riesgo de Inundaciones de CDMX](https://datos.cdmx.gob.mx/es/dataset/atlas-de-riesgo-inundaciones) para entrenar un modelo Random Forest que estima el puntaje de riesgo de una ubicación a partir de su latitud y longitud. El puntaje utilizado para entrenarlo se calcula con las categorías de intensidad de precipitación y área inundable del dataset.
+
+Durante la operación, el sistema consulta el puntaje de un registro cercano cuando existe una coincidencia y recurre al modelo entrenado en los demás casos, para después combinar la categoría de riesgo resultante con los niveles 0–3 del sensor y determinar la alerta.
 
 El firmware espera **10 segundos después de cada ciclo**, además del tiempo de adquisición/red. La web consulta cada **2 segundos**. El firmware publicado transmite voltaje y porcentaje, en lugar de una altura continua en centímetros.
 
@@ -138,7 +140,8 @@ El modelo predice un puntaje de riesgo calculado a partir de los indicadores del
 
 ## Difusión institucional y cobertura en medios
 
-El proyecto fue presentado en un comunicado institucional del IPN y en medios de divulgación universitaria.
+El proyecto fue presentado en comunicados institucionales, reportajes y medios de divulgación universitaria.
 
 - **Instituto Politécnico Nacional:** [Comunicado oficial en español](https://www.ipn.mx/imageninstitucional/comunicados/ver-comunicado.html?y=2026&n=9) · [Official release in English](https://www.ipn.mx/english/press-releases/view-press-release.html?y=2026&n=10&t=18).
+- **Canal Once / Once Noticias (español):** [Reportaje oficial con entrevistas](https://oncenoticias.digital/once-lab/ingenieria-politecnica-para-alertar-inundaciones-en-minutos/543440/) · [Nota televisiva compartida en Facebook](https://www.facebook.com/watch/?v=1560518291828714). Presentación del prototipo y sus desarrolladores.
 - **Generación Universitaria · EL UNIVERSAL:** [Nota sobre el prototipo de monitoreo de inundaciones](https://www.generacionuniversitaria.com.mx/campus/alumnos-del-ipn-desarrollan-sistema-de-deteccion-de-inundaciones/).
