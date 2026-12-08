@@ -6,7 +6,7 @@ English | [Español](README.es.md)
 
 An academic IoT prototype for water-level monitoring and flood-risk estimation using machine learning. It integrates a hydrostatic level transmitter, ESP32 acquisition and a Random Forest regression model, combining location risk with sensor measurements to display alerts on a web dashboard.
 
-Developed at UPIITA–IPN by **Alejandro Emiliano Reyes Hernández**, **Armando Rodríguez Blanco** and **Sergio Zaldívar Díaz** as a Mechatronics Engineering degree project, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
+Developed at UPIITA–IPN by **[Alejandro Emiliano Reyes Hernández](https://github.com/aleemireyhdz-star)**, **Armando Rodríguez Blanco** and **[Sergio Zaldívar Díaz](https://github.com/serchzal)** as a Mechatronics Engineering degree project, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
 
 ![Electronics and power integration inside the prototype enclosure](docs/assets/electronics-integration.jpg)
 
@@ -143,5 +143,6 @@ The model predicts a risk score calculated from the atlas indicators; it has no 
 The project was featured in institutional announcements, news reporting and university-focused media coverage.
 
 - **Instituto Politécnico Nacional:** [Official release in English](https://www.ipn.mx/english/press-releases/view-press-release.html?y=2026&n=10&t=18) · [Comunicado oficial en español](https://www.ipn.mx/imageninstitucional/comunicados/ver-comunicado.html?y=2026&n=9).
+- **Gaceta Politécnica:** [Issue 1932, 15 March 2026, pp. 22–24 (Spanish PDF)](https://www.ipn.mx/assets/files/imageninstitucional/docs/gaceta-quincenal/2026/03/g-1932.pdf#page=22). Feature on the prototype and its developers.
 - **Canal Once / Once Noticias (Spanish):** [Official report and interviews](https://oncenoticias.digital/once-lab/ingenieria-politecnica-para-alertar-inundaciones-en-minutos/543440/) · [TV segment shared on Facebook](https://www.facebook.com/watch/?v=1560518291828714). Coverage of the prototype and its developers.
 - **Generación Universitaria · EL UNIVERSAL:** [Coverage of the flood-monitoring prototype](https://www.generacionuniversitaria.com.mx/campus/alumnos-del-ipn-desarrollan-sistema-de-deteccion-de-inundaciones/).
