@@ -1,48 +1,56 @@
-# CDMX Flood Monitoring & Geographic Risk Assessment
+# CDMX Flood Monitoring & ML-Based Risk Prediction
 
-**ESP32 · 4–20 mA sensing · SD logging · Python/Flask · geographic risk scoring**
+**ESP32 · Hydrostatic Level Sensing · SD Logging · Python/Flask · Random Forest Regression**
 
 English | [Español](README.es.md)
 
-An academic IoT prototype that connects a water-level sensor to a web dashboard. The system combines a geographic risk score with the current sensor level to display an alert.
+An academic IoT prototype for water-level monitoring and flood-risk estimation using machine learning. It integrates a hydrostatic level transmitter, ESP32 acquisition and a Random Forest regression model, combining location risk with sensor measurements to display alerts on a web dashboard.
 
-Developed by a three-person Mechatronics Engineering team at UPIITA–IPN, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
+Developed at UPIITA–IPN by **[Alejandro Emiliano Reyes Hernández](https://github.com/aleemireyhdz-star)**, **Armando Rodríguez Blanco** and **[Sergio Zaldívar Díaz](https://github.com/serchzal)** as a Mechatronics Engineering degree project, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
 
 ![Electronics and power integration inside the prototype enclosure](docs/assets/electronics-integration.jpg)
 
-*Team prototype: charge controller, battery, ESP32 boards, SD interface, power converters and wiring. The photograph documents the assembly; it does not establish autonomy or the software revision loaded.*
+*Electronics and power assembly of the prototype: charge controller, battery, ESP32 boards, SD interface, power converters, wiring and fuses.*
 
 ## Engineering work
 
-- **Acquisition:** an ESP32 measures a 4–20 mA sensor through a 150 Ω shunt, averages 1,000 ADC readings, and records voltage and percentage to an SD card.
+- **Acquisition:** an ESP32 reads a hydrostatic water-level transmitter's 4–20 mA signal through a 150 Ω shunt, averages 1,000 ADC readings, and records voltage and percentage to an SD card.
 - **Integration:** HTTP telemetry connects the embedded device to a Flask API and a web dashboard with a map and alert state.
-- **Physical prototype:** the team integrated electronics, battery/solar power, an enclosure, a support structure, and a one-axis solar tracker. The final report documents water tests over 0–55 cm; these are historical team results.
+- **Physical prototype:** integration of electronics, battery/solar power, an enclosure, a support structure, and a one-axis solar tracker. The final report documents historical water tests over 0–55 cm.
+
+### Team contributions
+
+| Contributor | Main responsibilities |
+| --- | --- |
+| Emiliano | Main support-structure design and CAD; electronics and power integration; sensor-acquisition firmware; prototype assembly and staged hardware checks. |
+| Armando | Energy-system design, including solar generation, tracking and battery storage; dataset processing, predictive model, alert logic and web dashboard; verification of the alert implementation and introduction of the VS Code/GitHub workflow. |
+| Sergio | Measurement-system and sensor-mount design; data communication/storage architecture; solar-tracker mechanism design, 3D printing and firmware; Wi-Fi telemetry implementation and connectivity checks. |
+
+The table identifies each contributor's main responsibilities across design and implementation. Component selection, SD logging, integration tests and final refinements involved shared work and collaboration in pairs.
 
 ### Emiliano's contribution
 
 | Area | Contribution |
 | --- | --- |
-| Mechanical design | Main proposed support design, calculations and CAD work; assembly and adaptation of the reduced physical prototype. |
-| Electronics and integration | Initial component selection, schematics/routing, power integration, soldering, wiring and staged checks; later revisions were shared. |
-| Acquisition firmware | Initial sensor-acquisition implementation, followed by collaborative changes and final changes by a teammate. |
-| Collaboration | Integration work, repository publication/documentation and participation in visualization changes. |
-
-The backend/ML implementation and the main solar-tracker code and 3D support were primarily teammates' work. This repository presents the team system while identifying Emiliano's contribution.
+| Mechanical design | Main support-structure proposal, calculations and CAD; adaptation and assembly of the reduced physical prototype. |
+| Electronics and integration | Schematics/PCB routing, power integration, soldering, wiring and staged checks; collaborative component selection and refinements. |
+| Acquisition firmware | Development and implementation of the sensor-acquisition firmware, with subsequent refinements through joint testing and review. |
+| Collaboration | System integration, SD logging, repository publication/documentation and participation in visualization changes. |
 
 <details>
 <summary>Prototype overview, water-test setup and PCB component placement</summary>
 
-![Panel, tracker mechanism and electronics enclosure of the team prototype](docs/assets/prototype-overview.jpg)
+![Panel, tracker mechanism and electronics enclosure of the prototype](docs/assets/prototype-overview.jpg)
 
-*Overview supplied by the project owner with the background person excluded. It shows the panel, tracking mechanism and open electronics enclosure; the complete base is outside the frame.*
+*Panel, tracking mechanism and open electronics enclosure of the prototype.*
 
-![Water-level sensor immersed in a laboratory test container](docs/assets/water-sensor-test.jpg)
+![Hydrostatic water-level transmitter immersed in a test container](docs/assets/water-sensor-test.jpg)
 
-*Water-level sensor in a laboratory container. This image records a test arrangement, rather than a measured height, calibration curve or uncertainty result.*
+*Hydrostatic water-level transmitter in the water-test setup.*
 
 ![Component-placement drawing for the prototype PCB](docs/assets/pcb-component-layout.png)
 
-*PCB component-placement export showing two ESP32 module footprints, an SD interface and connection points. This is a placement drawing, not a complete electrical schematic. The source drawing's orientation is retained.*
+*PCB component placement: two ESP32 module footprints, an SD interface and connection points. This export is a placement drawing; see the media notes for source details.*
 
 [Open the vector PDF](docs/assets/pcb-component-layout.pdf) · [Media provenance and preparation](docs/assets/README.md)
 
@@ -52,14 +60,19 @@ The backend/ML implementation and the main solar-tracker code and 3D support wer
 
 ```mermaid
 flowchart TD
-    S["Water-level sensor: 4–20 mA"] --> E["150 Ω shunt + ESP32"]
+    A["CDMX Flood Risk Atlas"] --> P["Preprocessing + Random Forest training"]
+    P -->|"Processed data + trained model"| R["Risk scoring: lookup + model fallback"]
+    C["Configured coordinates"] --> R
+    S["Hydrostatic level transmitter: 4–20 mA"] --> E["150 Ω shunt + ESP32"]
     E --> D["SD: voltage, percentage, uptime"]
     E -->|"HTTP POST /ingest"| F["Flask API"]
-    G["Geographic dataset lookup or Random Forest"] -->|"Zone score"| F
+    R -->|"Risk score"| F
     F -->|"GET /api/status"| W["Web dashboard"]
 ```
 
-The geographic score uses coordinates and a project-derived dataset. The sensor voltage is classified into levels 0–3; rules combine this level with the geographic category.
+The predictive component uses processed data from the [CDMX Flood Risk Atlas](https://datos.cdmx.gob.mx/es/dataset/atlas-de-riesgo-inundaciones) to train a Random Forest model that estimates a location's risk score from its latitude and longitude. Its training target is calculated from the dataset's rainfall-intensity and floodable-area categories.
+
+At runtime, the system retrieves the score from a nearby dataset record when one is available and otherwise uses the trained model, then combines the resulting risk category with sensor levels 0–3 to determine the alert.
 
 The firmware waits **10 seconds after each cycle**, in addition to acquisition/network time. The dashboard polls every **2 seconds**. The published firmware transmits voltage and percentage, rather than a continuous water height in centimeters.
 
@@ -82,7 +95,14 @@ PowerShell, with Python 3.12:
 
 On macOS/Linux, use `.venv/bin/python` for the same install and Flask commands. Open `http://127.0.0.1:5000`. The software demo can receive example readings without an ESP32; the map uses external Leaflet/OpenStreetMap resources.
 
-Example HTTP requests, using `curl.exe` in Windows PowerShell:
+Send a simulated reading from a second terminal. In PowerShell:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/ingest -ContentType "application/json" -Body '{"v":0.78,"pct":7.5}'
+Invoke-RestMethod -Uri http://127.0.0.1:5000/api/status
+```
+
+In a macOS/Linux shell:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/ingest -H "Content-Type: application/json" -d '{"v":0.78,"pct":7.5}'
@@ -91,36 +111,39 @@ curl http://127.0.0.1:5000/api/status
 
 This example supplies a simulated reading. Its voltage maps to sensor level 2; the alert color depends on the configured zone. It does not exercise the ADC, SD card or wireless link.
 
-The original prototype was dismantled after the defense. Its location was configured manually (no GPS), and its voltage thresholds came from water-height experiments on that assembly. A replica needs explicit coordinates and its own measured thresholds; see the bilingual [prototype history and replication notes](docs/replication-notes.md).
+The location is configured manually (no GPS), and the voltage thresholds were obtained from water-height experiments on the prototype. A replica needs explicit coordinates and its own measured thresholds; see the bilingual [hardware and replication notes](docs/replication-notes.md).
 
-For a future physical replica, configure the board, Wi-Fi and server connection in [Sensor.ino](Sensor.ino) locally, and keep connection credentials out of future commits. The exact historical board profile/build log has not been recovered.
+For a physical implementation, configure the board, Wi-Fi and server connection in [Sensor.ino](Sensor.ino) locally, and keep connection credentials out of future commits.
 
 ## Verification and scope
 
-The **20 October 2026 local review** of academic commit `98920f9` reported:
+The repository documents the January 2026 prototype and later software improvements separately.
 
-| Check | Reported result |
+| Evidence | Scope |
 | --- | --- |
-| Flask routes and voltage levels | 13 explicit level/threshold checks matched the expected levels. |
-| Re-run of the published training script | R² **0.6944**, MSE **31.1683**, RMSE **5.5829 score points**, using a 244/62 train/test split. |
-| ESP32 compilation | Blocked before compiler execution; compilation success was not established. |
+| Historical prototype | The project team confirms firmware compilation and physical operation for the defense. Photos and the final report document the assembly and water tests. |
+| Post-defense software checks | **21 Python test methods with subtests and 3 JavaScript tests** passed in the recorded Linux environment, exercising API validation, state transitions and dashboard logic. |
+| Random Forest evaluation | Re-running the training script gave **R² 0.6944** and **RMSE 5.5829 score points** for the documented random split and calculated risk target. |
 
-The model estimates a constructed geographic score. These metrics do **not** measure future-flood forecasting, probability calibration or lead time. The previous README's R²≈0.85+ was not corroborated.
+The model predicts a risk score calculated from the atlas indicators; it has no field validation establishing future-flood forecasting, calibrated probability or lead time. The recent automated suite does not cover browser rendering or physical telemetry.
 
-See [verification details and open issues](docs/verification.md) for environments, API edge cases, test limitations and evidence status. Browser interaction, physical telemetry and field performance were not revalidated in that review.
-
-The later [API validation update](docs/api-validation.md) adds executable regression tests: **21 Python test methods with subtests and 3 JavaScript tests**, passed on the recorded Linux environment. These are post-defense software checks; new physical tests on the dismantled prototype are unavailable.
+[Run the software checks](docs/api-validation.md) · [Detailed verification record](docs/verification.md) · [Hardware and replication assumptions](docs/replication-notes.md)
 
 ## Explore the implementation
 
 - [ESP32 acquisition](Sensor.ino)
 - [Flask API](src/Flask_Server.py)
-- [Geographic scoring and alert rules](src/Realtime.py)
-- [Dataset processing](src/procesar_dataset.py) and [model training](src/Modelo.py)
+- [Predictive risk scoring and alert rules](src/Realtime.py)
+- [Dataset processing](src/procesar_dataset.py) and [Random Forest training](src/Modelo.py)
 - [Historical diagnostic scripts](tests/) — see the verification notes before interpreting their output.
+- **Public data source:** [Atlas de riesgo – Inundaciones](https://datos.cdmx.gob.mx/es/dataset/atlas-de-riesgo-inundaciones), published by the Secretaría de Gestión Integral de Riesgos y Protección Civil (SGIRPC) through CDMX Open Data. The public source data is processed for this implementation's risk-score calculation and model training.
 
-The final report describes Atlas de Riesgos / SGIRPC / CDMX open-data material as background and the model data as synthetic/derived. The exact source export and transformation history still need documentation.
+## Press and media coverage
 
-## License documentation
+The project was featured in institutional announcements, news reporting and university-focused media coverage.
 
-The original README referenced MIT, but the reviewed snapshot contains no corresponding `LICENSE` file. The license text and dataset/media terms need clarification. This documentation update introduces no new license.
+- **Instituto Politécnico Nacional:** [Official release in English](https://www.ipn.mx/english/press-releases/view-press-release.html?y=2026&n=10&t=18) · [Comunicado oficial en español](https://www.ipn.mx/imageninstitucional/comunicados/ver-comunicado.html?y=2026&n=9).
+- **Gaceta Politécnica:** [Issue 1932, 15 March 2026, pp. 22–24 (Spanish PDF)](https://www.ipn.mx/assets/files/imageninstitucional/docs/gaceta-quincenal/2026/03/g-1932.pdf#page=22). Feature on the prototype and its developers.
+- **Canal Once / Once Noticias (Spanish):** [Official report and interviews](https://oncenoticias.digital/once-lab/ingenieria-politecnica-para-alertar-inundaciones-en-minutos/543440/) · [TV segment shared on Facebook](https://www.facebook.com/watch/?v=1560518291828714). Coverage of the prototype and its developers.
+- **TV Mexiquense (Spanish):** [TV interview about the prototype](https://youtu.be/KQ_ejGe91zY). Recorded on 5 March 2026 and shared with permission, with audiovisual credit to TV Mexiquense.
+- **Generación Universitaria · EL UNIVERSAL:** [Coverage of the flood-monitoring prototype](https://www.generacionuniversitaria.com.mx/campus/alumnos-del-ipn-desarrollan-sistema-de-deteccion-de-inundaciones/).
