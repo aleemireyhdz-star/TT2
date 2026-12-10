@@ -16,7 +16,7 @@ Desarrollado en UPIITA–IPN por **[Alejandro Emiliano Reyes Hernández](https:/
 
 - **Adquisición:** una ESP32 lee la señal de 4–20 mA de un transmisor hidrostático de nivel de agua mediante una resistencia de 150 Ω, promedia 1000 lecturas ADC y registra voltaje y porcentaje en una tarjeta SD.
 - **Integración:** la transmisión HTTP conecta el dispositivo con una API Flask y una interfaz web con mapa y estado de alerta.
-- **Prototipo físico:** integración de electrónica, alimentación con batería/solar, gabinete, estructura y seguidor solar de un eje. La memoria final documenta pruebas históricas con agua de 0–55 cm.
+- **Prototipo físico:** integración de electrónica, alimentación con batería/solar, gabinete, estructura y seguidor solar de un eje. El reporte final documenta las pruebas realizadas con niveles de agua entre 0 y 55 cm.
 
 ### Contribuciones del equipo
 
@@ -50,7 +50,7 @@ La tabla identifica las responsabilidades principales entre diseño e implementa
 
 ![Distribución de componentes de la placa del prototipo](docs/assets/pcb-component-layout.png)
 
-*Distribución de componentes de PCB: dos huellas para módulos ESP32, interfaz SD y puntos de conexión. Es un dibujo de colocación; las notas del material detallan su procedencia.*
+*Plano de distribución de componentes de la PCB, con las posiciones de montaje de dos módulos ESP32, la interfaz SD y los puntos de conexión. El origen del archivo y su preparación para publicarlo se explican en la documentación enlazada.*
 
 [Abrir el PDF vectorial](docs/assets/pcb-component-layout.pdf) · [Procedencia y preparación del material](docs/assets/README.md)
 
@@ -121,7 +121,7 @@ El repositorio documenta el prototipo presentado en enero de 2026 y, por separad
 
 | Evidencia | Alcance |
 | --- | --- |
-| Prototipo histórico | El equipo confirma la compilación del firmware y la operación física para la defensa. Las fotos y la memoria final documentan el montaje y las pruebas con agua. |
+| Prototipo histórico | El equipo confirma la compilación del firmware y la operación física para la defensa. Las fotos y el reporte final documentan el montaje y las pruebas con agua. |
 | Comprobaciones de software posteriores a la defensa | **21 métodos de prueba Python con subcasos y 3 pruebas JavaScript** aprobados en el entorno Linux registrado: validación de API, transiciones de estado y lógica de la interfaz. |
 | Evaluación de Random Forest | La repetición del entrenamiento obtuvo **R² 0.6944** y **RMSE 5.5829 puntos del score** con la partición aleatoria documentada y el objetivo de riesgo calculado. |
 
