@@ -117,7 +117,7 @@ The evidence catalogue identifies:
 | PF05 | Final team report extracts | Historical 0–55 cm water tests, solar mechanism and energy observations. |
 | PF06 | Exterior video | An approximately 185.5-second clip sampled at four points; full audio and recording attribution remain unresolved. |
 
-The visual update includes the owner-prepared PF01-edit overview, PF02 and PF03 as unchanged JPEGs, plus a public derivative of PF04 and its rendered preview. [Media provenance and preparation](assets/README.md) records the source mapping and PDF treatment. PF05 and PF06 remain outside the current public selection; report extracts and the video remain to be selected/reviewed. Historic report tests stay distinct from newly repeated measurements.
+The visual update includes the owner-prepared PF01-edit overview, PF02 and PF03 as unchanged JPEGs, plus a public derivative of PF04 and its rendered preview. PF05 and PF06 remain outside the current public selection; report extracts and the video remain to be selected/reviewed. Historic report tests stay distinct from newly repeated measurements.
 
 ## Remaining documentation and reproduction work
 
