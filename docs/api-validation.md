@@ -1,6 +1,6 @@
 # API validation and regression tests
 
-This is a **post-defense portfolio improvement**, prepared on 10 November 2026. It addresses behaviors reproduced during the October local review. The January 2026 prototype remains identifiable at academic commit `98920f97510750bad523c46adedeeedd7b159b4f`; these changes must not be presented as features or tests completed at that defense.
+This is an **improvement made after the final presentation**, prepared in November 2026. It addresses behaviors reproduced during the October 2026 local review. The January 2026 prototype remains identifiable at the [academic commit](https://github.com/aleemireyhdz-star/TT2/commit/98920f97510750bad523c46adedeeedd7b159b4f); these changes must not be presented as features or tests completed for that final presentation.
 
 ## Request contract
 
@@ -27,7 +27,7 @@ If a coordinate file cannot be replaced, the route returns 500 with `ok:false` a
 | `received_at` | UTC ISO timestamp of the last successfully accepted reading, or null. |
 | `age_seconds` | Elapsed monotonic time since that acceptance, or null. |
 
-After **30 seconds without a successful reception**, the default configuration reports GRIS, unknown risk and sensor level -1. The last receipt timestamp remains visible. A new successful ingestion restores a fresh result. `SENSOR_MAX_AGE_SECONDS` is configurable through `create_app`; 30 seconds is a demonstration setting, not a field-validated fault threshold.
+After **30 seconds without a successful reception**, the default configuration reports GRIS (gray), unknown risk and sensor level -1. The last receipt timestamp remains visible. A new successful ingestion restores a fresh result. `SENSOR_MAX_AGE_SECONDS` is configurable through `create_app`; 30 seconds is a demonstration setting, not a field-validated fault threshold.
 
 Changing coordinates clears the previous reading and returns to waiting until a new ingestion. Saving the same coordinates preserves the current sample. Status responses include `Cache-Control: no-store`.
 
@@ -37,7 +37,7 @@ The firmware does not transmit the physical acquisition time. Receipt freshness 
 
 ## Run the automated checks
 
-Use Python 3.12 in a separate virtual environment. [requirements-api-tests.txt](../requirements-api-tests.txt) records the complete package versions used for this regression run; it preserves the original and October-review requirement files.
+Use Python 3.12 in a separate virtual environment. [requirements-api-tests.txt](../requirements-api-tests.txt) records the complete package versions used for this regression run; it preserves the original requirement file and the one from the October 2026 review.
 
 ```bash
 python -m pip install -r requirements-api-tests.txt
@@ -55,4 +55,4 @@ The regression run passed on Linux with Python 3.12.14, Flask 3.0.0, scikit-lear
 
 The app factory isolates state for tests and uses a lock within an application instance. Latest readings remain in process memory. Multiple server workers would need shared sample/coordinate state and coordinated persistence before being treated as one consistent service. Authentication and public deployment are outside this update.
 
-The [October verification record](verification.md) retains the original observations and model metrics as historical evidence.
+The [October 2026 verification record](verification.md) retains the original observations and model metrics as historical evidence.
