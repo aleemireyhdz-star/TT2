@@ -1,78 +1,83 @@
-# Tests del Sistema de Alertas de Inundación
+# Flood alert system tests
 
-## Suite automatizada de la mejora posterior a la defensa
+English | [Español](README.es.md)
 
-La nueva suite utiliza las rutas Flask reales y comprobaciones explícitas. Desde la raíz del repositorio:
+## Automated tests added after the final presentation
+
+These tests use the real Flask routes and check the expected results. Run them from the repository root:
 
 ```bash
 python -m unittest discover -s tests -p test_api_validation.py -v
 node --test tests/test_dashboard.js
 ```
 
-Consulta [el contrato, entorno y alcance de las pruebas](../docs/api-validation.md). Los scripts históricos descritos a continuación conservan su carácter de diagnóstico; no se reinterpretan como pruebas automatizadas superadas.
+See the [API validation rules, test environment and coverage](../docs/api-validation.md). The historical scripts described below are diagnostic tools; their success messages do not show that the automated tests have passed.
 
-Esta carpeta contiene los archivos de prueba para validar el funcionamiento del sistema de predicción de alertas de inundación.
+This folder contains test files for checking the flood alert prediction system.
 
-## Archivos de prueba:
+## Test files:
 
 ### `test_coordenadas_especificas.py`
-- **Propósito**: Prueba coordenadas específicas solicitadas por el usuario
-- **Coordenadas**: (19.4949629462, -99.1486655987)
-- **Funcionalidad**: 
-  - Valida si las coordenadas están dentro de CDMX
-  - Prueba los 4 niveles de sensor (0-3)
-  - Analiza patrones de alertas
-  - Compara con datos del dataset si están disponibles
 
-### `test_correccion.py` (si existe)
-- **Propósito**: Verifica que se corrigieron los problemas originales
-- **Casos de prueba**:
-  - Coordenadas con bajo % de área inundable
-  - Coordenadas hardcoded del sistema
-  - Coordenadas fuera de CDMX
-  - Pruebas con diferentes niveles de sensor
+- **Purpose**: Tests the requested coordinates.
+- **Coordinates**: (19.4949629462, -99.1486655987).
+- **Functionality**:
+  - Checks whether the coordinates are within CDMX.
+  - Tests all four sensor levels (0–3).
+  - Analyzes alert patterns.
+  - Compares results with dataset records when available.
 
-### `prueba_final.py` (si existe)
-- **Propósito**: Prueba final integral del sistema corregido
-- **Validaciones**: 
-  - Corrección de thresholds
-  - Validación geográfica
-  - Alertas apropiadas
+### `test_correccion.py` (if present)
 
-## Cómo ejecutar los tests:
+- **Purpose**: Checks the fixes for the original issues.
+- **Test cases**:
+  - Coordinates with a low percentage of floodable area.
+  - Coordinates hardcoded in the system.
+  - Coordinates outside CDMX.
+  - Different sensor levels.
+
+### `prueba_final.py` (if present)
+
+- **Purpose**: Checks the corrected system as a whole.
+- **Checks**:
+  - Corrected thresholds.
+  - Geographic validation.
+  - Appropriate alerts.
+
+## How to run the tests:
 
 ```bash
-# Desde la carpeta del proyecto
+# From the project folder
 cd /Users/armyb/Documents/TT2
 
-# Ejecutar test de coordenadas específicas
+# Run the specific-coordinate test
 python tests/test_coordenadas_especificas.py
 
-# O ejecutar desde la carpeta tests
+# Or run it from the tests folder
 cd tests
 python test_coordenadas_especificas.py
 ```
 
-## Estructura del sistema:
+## System structure:
 
 ```
 TT2/
 ├── src/
-│   ├── Modelo.py                 # Entrenamiento del modelo
-│   ├── Realtime.py              # Sistema de predicción en tiempo real
-│   ├── Flask_Server.py          # Servidor web
-│   ├── procesar_dataset.py      # Procesamiento de datos
-│   ├── modelo_predictivo.pkl    # Modelo entrenado
-│   └── dataset_procesado.csv    # Dataset procesado
+│   ├── Modelo.py                # Model training
+│   ├── Realtime.py              # Real-time prediction system
+│   ├── Flask_Server.py          # Web server
+│   ├── procesar_dataset.py      # Data processing
+│   ├── modelo_predictivo.pkl    # Trained model
+│   └── dataset_procesado.csv    # Processed dataset
 ├── tests/
-│   ├── README.md               # Este archivo
-│   └── test_*.py              # Archivos de prueba
-└── requirements.txt           # Dependencias
+│   ├── README.md                # This file
+│   └── test_*.py                # Test files
+└── requirements.txt             # Dependencies
 ```
 
-## Correcciones implementadas:
+## Implemented fixes:
 
-✅ **Thresholds corregidos**: BAJO ≤45, MEDIO ≤65, ALTO >65  
-✅ **Validación geográfica**: Advertencias para coordenadas fuera de CDMX  
-✅ **Alertas apropiadas**: Zonas con bajo % área ya no dan rojas incorrectas  
-✅ **20 zonas BAJO riesgo**: Ahora el dataset tiene zonas de bajo riesgo  
+✅ **Corrected thresholds**: BAJO (low) ≤45, MEDIO (medium) ≤65, ALTO (high) >65.  
+✅ **Geographic validation**: Warnings for coordinates outside CDMX.  
+✅ **Appropriate alerts**: Rules adjusted to avoid unwarranted red alerts in zones with a low percentage of floodable area.  
+✅ **20 BAJO zones (low risk)**: The dataset now includes 20 low-risk zones.  
