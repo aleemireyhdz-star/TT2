@@ -11,7 +11,7 @@ python -m unittest discover -s tests -p test_api_validation.py -v
 node --test tests/test_dashboard.js
 ```
 
-See the [API validation rules, test environment and coverage](../docs/api-validation.md). The historical scripts described below are diagnostic tools; their success messages do not show that the automated tests have passed.
+See the [API validation and regression testing guide](../docs/api-validation.md). The historical scripts described below are diagnostic tools; their success messages do not show that the automated tests have passed.
 
 This folder contains test files for checking the flood alert prediction system.
 

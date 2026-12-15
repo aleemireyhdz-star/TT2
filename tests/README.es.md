@@ -60,7 +60,7 @@ python test_coordenadas_especificas.py
 
 ## Estructura del sistema:
 
-```
+```text
 TT2/
 ├── src/
 │   ├── Modelo.py                # Entrenamiento del modelo
