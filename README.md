@@ -50,9 +50,9 @@ The table identifies each contributor's main responsibilities across design and 
 
 ![Component-placement drawing for the prototype PCB](docs/assets/pcb-component-layout.png)
 
-*PCB component placement: two ESP32 module footprints, an SD interface and connection points. This export is a placement drawing; see the media notes for source details.*
+*PCB component placement: two ESP32 module footprints, an SD interface and connection points. This export is a placement drawing.*
 
-[Open the vector PDF](docs/assets/pcb-component-layout.pdf) · [Media provenance and preparation](docs/assets/README.md)
+[Open the vector PDF](docs/assets/pcb-component-layout.pdf)
 
 </details>
 

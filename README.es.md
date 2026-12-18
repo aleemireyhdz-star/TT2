@@ -50,9 +50,9 @@ La tabla identifica las responsabilidades principales entre diseño e implementa
 
 ![Distribución de componentes de la placa del prototipo](docs/assets/pcb-component-layout.png)
 
-*Plano de distribución de componentes de la PCB, con las posiciones de montaje de dos módulos ESP32, la interfaz SD y los puntos de conexión. El origen del archivo y su preparación para publicarlo se explican en la documentación enlazada.*
+*Plano de distribución de componentes de la PCB, con las posiciones de montaje de dos módulos ESP32, la interfaz SD y los puntos de conexión.*
 
-[Abrir el PDF vectorial](docs/assets/pcb-component-layout.pdf) · [Procedencia y preparación del material](docs/assets/README.md)
+[Abrir el PDF vectorial](docs/assets/pcb-component-layout.pdf)
 
 </details>
 
