@@ -6,7 +6,7 @@
 
 Prototipo académico IoT para monitoreo del nivel de agua y estimación del riesgo de inundación mediante aprendizaje automático. Integra un transmisor hidrostático de nivel, adquisición con ESP32 y un modelo de regresión Random Forest; combina el riesgo de la ubicación con las mediciones del sensor para mostrar alertas en una interfaz web.
 
-Desarrollado en UPIITA–IPN por **[Alejandro Emiliano Reyes Hernández](https://github.com/aleemireyhdz-star)**, **Armando Rodríguez Blanco** y **[Sergio Zaldívar Díaz](https://github.com/serchzal)** como proyecto de titulación de Ingeniería Mecatrónica, desde 2024 hasta la defensa final en enero de 2026. Título académico original: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
+Desarrollado en UPIITA–IPN por **[Alejandro Emiliano Reyes Hernández](https://github.com/emirh24)**, **Armando Rodríguez Blanco** y **[Sergio Zaldívar Díaz](https://github.com/serchzal)** como proyecto de titulación de Ingeniería Mecatrónica, desde 2024 hasta la defensa final en enero de 2026. Título académico original: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
 
 ![Integración electrónica y de alimentación dentro del gabinete del prototipo](docs/assets/electronics-integration.jpg)
 
@@ -81,7 +81,7 @@ El firmware espera **10 segundos después de cada ciclo**, además del tiempo de
 La revisión local reportó una configuración funcional con Python 3.12.14 y las dependencias directas de [requirements-review-py312.txt](requirements-review-py312.txt). Difiere del [requirements.txt](requirements.txt) original: NumPy 1.26.4 y scikit-learn 1.7.2, versión de entrenamiento reportada por el modelo serializado. No es un bloqueo completo de todas las versiones del entorno.
 
 ```bash
-git clone https://github.com/aleemireyhdz-star/TT2.git
+git clone https://github.com/emirh24/TT2.git
 cd TT2
 python -m venv .venv
 ```

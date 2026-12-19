@@ -6,7 +6,7 @@ English | [Español](README.es.md)
 
 An academic IoT prototype for water-level monitoring and flood-risk estimation using machine learning. It integrates a hydrostatic level transmitter, ESP32 acquisition and a Random Forest regression model, combining location risk with sensor measurements to display alerts on a web dashboard.
 
-Developed at UPIITA–IPN by **[Alejandro Emiliano Reyes Hernández](https://github.com/aleemireyhdz-star)**, **Armando Rodríguez Blanco** and **[Sergio Zaldívar Díaz](https://github.com/serchzal)** as a Mechatronics Engineering degree project, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
+Developed at UPIITA–IPN by **[Alejandro Emiliano Reyes Hernández](https://github.com/emirh24)**, **Armando Rodríguez Blanco** and **[Sergio Zaldívar Díaz](https://github.com/serchzal)** as a Mechatronics Engineering degree project, from 2024 through the final defense in January 2026. Original academic title: *Sistema de detección de inundaciones con predicción inteligente y sensores IoT*.
 
 ![Electronics and power integration inside the prototype enclosure](docs/assets/electronics-integration.jpg)
 
@@ -81,7 +81,7 @@ The firmware waits **10 seconds after each cycle**, in addition to acquisition/n
 The local review reported a working Python 3.12.14 configuration with the direct dependencies in [requirements-review-py312.txt](requirements-review-py312.txt). It differs from the original [requirements.txt](requirements.txt): NumPy is 1.26.4 and scikit-learn is 1.7.2, matching the serialized model's reported training version. It is not a complete environment lock.
 
 ```bash
-git clone https://github.com/aleemireyhdz-star/TT2.git
+git clone https://github.com/emirh24/TT2.git
 cd TT2
 python -m venv .venv
 ```

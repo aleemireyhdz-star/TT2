@@ -4,7 +4,7 @@
 
 ## Evidence and reference
 
-This record summarizes the project team's local review, `Revision_local_TT2.md`, from **October 2026**. The [academic commit](https://github.com/aleemireyhdz-star/TT2/commit/98920f97510750bad523c46adedeeedd7b159b4f) is the reference for the original implementation.
+This record summarizes the project team's local review, `Revision_local_TT2.md`, from **October 2026**. The [academic commit](https://github.com/emirh24/TT2/commit/98920f97510750bad523c46adedeeedd7b159b4f) is the reference for the original implementation.
 
 The results below are **reported local-review results**. The underlying harnesses, JSON records and execution logs referenced by that report have not been included in this repository; they must be added in a sanitized, reviewable form before this record becomes a self-contained reproduction package. Private filesystem paths and personal material are omitted.
 

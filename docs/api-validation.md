@@ -1,6 +1,6 @@
 # API validation and regression tests
 
-This is an **improvement made after the final presentation**, prepared in November 2026. It addresses behaviors reproduced during the October 2026 local review. The January 2026 prototype remains identifiable at the [academic commit](https://github.com/aleemireyhdz-star/TT2/commit/98920f97510750bad523c46adedeeedd7b159b4f); these changes must not be presented as features or tests completed for that final presentation.
+This is an **improvement made after the final presentation**, prepared in November 2026. It addresses behaviors reproduced during the October 2026 local review. The January 2026 prototype remains identifiable at the [academic commit](https://github.com/emirh24/TT2/commit/98920f97510750bad523c46adedeeedd7b159b4f); these changes must not be presented as features or tests completed for that final presentation.
 
 ## Request contract
 
